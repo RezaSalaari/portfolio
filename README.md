@@ -1,72 +1,54 @@
-<div align="center">
+# Reza Salari — Portfolio
 
-# Hi, I'm Reza Salari 👋
-### Software Engineer based in Mashhad, Iran
+Personal portfolio for **Reza Salari**, a senior backend developer focused on Node.js / NestJS, financial platforms and distributed systems.
 
-[![GitHub Views](https://komarev.com/ghpvc/?username=YOUR_GITHUB_USERNAME&style=flat-square&color=0ea5e9)](https://github.com/YOUR_GITHUB_USERNAME)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/YOUR_LINKEDIN)
-[![X / Twitter](https://img.shields.io/badge/X-Follow-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/YOUR_HANDLE)
-[![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:reza@example.com)
+The site is a fast, dependency-free static build: one HTML file, one stylesheet and one small JavaScript file. No frameworks, no build step.
 
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:0ea5e9,100:22d3ee&height=120&section=header" alt="Header banner" />
-</p>
+## Highlights
 
-</div>
+- **Hero** — positioning, portrait, quick facts and impact numbers (5+ years, 4M users, ~1,000 active users, 30% faster diagnosis).
+- **What I bring** — four backend engineering pillars: financial correctness, architecture, Web3 and observability.
+- **Experience** — full work history from ZeroX and Part Software Group through Menno, diagon_app, Dailevent and Hampa, plus education.
+- **Selected projects** — Scam Finder and Virus, each with an interactive-style architecture diagram (CSS/SVG, no images).
+- **Technical toolkit** — languages, frameworks, data, architecture, DevOps, observability, security and blockchain.
+- **Contact** — direct email/phone links, copy-to-clipboard and a validated contact form that opens the visitor's email app.
 
----
+## Files
 
-## About Me
+```text
+index.html                  Page structure, content and inline SVG icon sprite
+styles.css                  Design system, layout, animations and responsive rules
+script.js                   Navigation, scroll reveal, counters, menu, copy email, contact form
+favicon.svg                 Brand favicon
+assets/
+  reza-salari.jpg           Portrait used in the hero
+  Reza-Salari-Resume.pdf    Downloadable one-page résumé
+```
 
-I'm **Reza Salari**, a software engineer from **Mashhad, Iran**, focused on building reliable, maintainable, and scalable applications. I care about clean architecture, pragmatic engineering, developer experience, and turning complex product requirements into fast software.
+## Run locally
 
-- 🌱 Currently sharpening system design, distributed workflows, and production observability.
-- 🤝 Open to collaborating on open-source tools, backend/full-stack products, and interesting engineering problems.
-- 📍 Based in Mashhad — happy to connect remotely across time zones.
+Open `index.html` directly in a browser, or serve the folder with any static server:
 
----
+```bash
+python -m http.server 8080
+# then open http://localhost:8080
+```
 
-## Tech Stack
+## Editing content
 
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=ts,js,python,go,react,nextjs,nodejs,postgres,redis,docker,git,linux&perline=6" alt="Tech stack icons" />
-</p>
+- All copy lives in `index.html`; each major section is marked with an HTML comment.
+- Contact links, social URLs and the mailto used by the form are in `index.html` / `script.js`.
+- To swap the résumé, replace `assets/Reza-Salari-Resume.pdf` and the portrait in `assets/reza-salari.jpg`.
 
-| Layer | Technologies |
-| :--- | :--- |
-| **Languages** | TypeScript, JavaScript, Python, Go, SQL |
-| **Frontend** | React, Next.js, Tailwind CSS, HTML5 / CSS3 |
-| **Backend & APIs** | Node.js, REST, GraphQL, Microservices |
-| **Databases & Cache** | PostgreSQL, Redis, MongoDB |
-| **DevOps & Tooling** | Docker, Git, GitHub Actions, Linux, Nginx |
+## Accessibility & performance notes
 
-> *Tip: Trim or swap the icons above so they match the exact stack you actively ship in production.*
+- Semantic landmarks, skip link, keyboard-focus styles and labelled form fields.
+- Respects `prefers-reduced-motion` for all animation, marquee and reveal effects.
+- No external JavaScript libraries; fonts load from Google Fonts with system fallbacks.
+- The only image is the local portrait, preloaded for fast first paint.
 
----
+## Contact
 
-## GitHub Analytics
-
-<div align="center">
-
-<a href="https://github.com/YOUR_GITHUB_USERNAME">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=YOUR_GITHUB_USERNAME&show_icons=true&theme=tokyonight&hide_border=true" alt="Reza's GitHub stats" />
-</a>
-<a href="https://github.com/YOUR_GITHUB_USERNAME">
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_GITHUB_USERNAME&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages" />
-</a>
-
-</div>
-
----
-
-## Featured Projects
-
-- **[Project Name One](https://github.com/YOUR_GITHUB_USERNAME/project-one)** — Short one-line summary of what it solves, key stack, and impact.
-- **[Project Name Two](https://github.com/YOUR_GITHUB_USERNAME/project-two)** — CLI, API, or web app with a clear focus on performance and reliability.
-- **[Project Name Three](https://github.com/YOUR_GITHUB_USERNAME/project-three)** — Open-source utility or developer template.
-
----
-
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:22d3ee,50:0ea5e9,100:0f172a&height=90&section=footer" alt="Footer banner" />
-</div>
+- Email: [r3za.salari@gmail.com](mailto:r3za.salari@gmail.com)
+- GitHub: [github.com/RezaSalaari](https://github.com/RezaSalaari)
+- LinkedIn: [linkedin.com/in/salarireza](https://www.linkedin.com/in/salarireza/)

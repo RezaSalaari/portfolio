@@ -1,4 +1,4 @@
-/* Reza Salarai — Portfolio interactions */
+/* Reza Salari — Backend Engineer Portfolio */
 (() => {
   'use strict';
 
@@ -14,9 +14,9 @@
   if (yearEl) yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
 
   /* ------------------------------------------------------------------ *
-   * Header: scroll state, scroll progress, active section
+   * Header: scroll state, progress bar, active nav link
    * ------------------------------------------------------------------ */
-  const header = $('.site-header');
+  const header = $('#siteHeader');
   const scrollBar = $('#scrollBar');
   let scrollTicking = false;
 
@@ -24,7 +24,7 @@
     const y = window.scrollY;
     if (header) header.classList.toggle('scrolled', y > 24);
     if (scrollBar) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const max = root.scrollHeight - window.innerHeight;
       const progress = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
       scrollBar.style.transform = `scaleX(${progress})`;
     }
@@ -40,23 +40,26 @@
   updateOnScroll();
 
   const navLinks = $$('.nav-link');
-  const navSections = ['home', 'work', 'about', 'services', 'contact']
-    .map(id => document.getElementById(id))
+  const navSections = ['home', 'about', 'experience', 'projects', 'stack', 'contact']
+    .map((id) => document.getElementById(id))
     .filter(Boolean);
+
+  const setActiveNav = (id) => {
+    const hash = `#${id}`;
+    navLinks.forEach((link) => {
+      const isActive = link.getAttribute('href') === hash;
+      link.classList.toggle('active', isActive);
+      if (isActive) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
 
   if ('IntersectionObserver' in window && navSections.length) {
     const navObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const hash = `#${entry.target.id}`;
-        navLinks.forEach((link) => {
-          const isActive = link.getAttribute('href') === hash;
-          link.classList.toggle('active', isActive);
-          if (isActive) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
+        if (entry.isIntersecting) setActiveNav(entry.target.id);
       });
-    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
     navSections.forEach((section) => navObserver.observe(section));
   }
 
@@ -65,38 +68,46 @@
    * ------------------------------------------------------------------ */
   const menuToggle = $('#menuToggle');
   const mobileMenu = $('#mobileMenu');
+  const menuBackground = $$('main, .site-footer');
   let menuOpen = false;
+  let menuFocusTimer = null;
 
-  const setMenu = (open) => {
+  const setMenu = (open, restoreFocus = false) => {
     if (!menuToggle || !mobileMenu) return;
     menuOpen = open;
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     mobileMenu.classList.toggle('open', open);
+    mobileMenu.setAttribute('aria-hidden', String(!open));
+    mobileMenu.inert = !open;
+    menuBackground.forEach((el) => { el.inert = open; });
+    document.body.classList.toggle('menu-open', open);
+    window.clearTimeout(menuFocusTimer);
+
     if (open) {
-      mobileMenu.removeAttribute('aria-hidden');
-    } else {
-      mobileMenu.setAttribute('aria-hidden', 'true');
+      // Wait one frame so the overlay finishes switching from visibility:hidden
+      // to visible, then move keyboard focus to the first destination.
+      menuFocusTimer = window.setTimeout(() => {
+        if (!menuOpen) return;
+        const firstLink = $('.mobile-link', mobileMenu);
+        if (firstLink) firstLink.focus({ preventScroll: true });
+      }, 80);
+    } else if (restoreFocus) {
+      menuToggle.focus({ preventScroll: true });
     }
   };
 
   if (menuToggle && mobileMenu) {
+    mobileMenu.inert = true;
     menuToggle.addEventListener('click', () => setMenu(!menuOpen));
     $$('a', mobileMenu).forEach((link) => link.addEventListener('click', () => setMenu(false)));
 
-    document.addEventListener('click', (event) => {
-      if (menuOpen && !event.target.closest('.header-inner')) setMenu(false);
-    });
-
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && menuOpen) {
-        setMenu(false);
-        menuToggle.focus();
-      }
+      if (event.key === 'Escape' && menuOpen) setMenu(false, true);
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 980 && menuOpen) setMenu(false);
+      if (window.innerWidth > 960 && menuOpen) setMenu(false);
     });
   }
 
@@ -113,7 +124,7 @@
         entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
 
     revealEls.forEach((el) => revealObserver.observe(el));
   }
@@ -123,18 +134,29 @@
    * ------------------------------------------------------------------ */
   const counters = $$('[data-count]');
 
+  const formatCount = (value, el) => {
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    let text = value.toFixed(decimals);
+    if (el.dataset.separator === 'true') {
+      const parts = text.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      text = parts.join('.');
+    }
+    return `${el.dataset.prefix || ''}${text}${el.dataset.suffix || ''}`;
+  };
+
   const animateCounter = (el) => {
     const target = parseFloat(el.dataset.count);
-    const decimals = parseInt(el.dataset.decimals || '0', 10);
-    const duration = 1500;
+    if (Number.isNaN(target)) return;
+    const duration = 1400;
     const start = performance.now();
 
     const tick = (now) => {
       const progress = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = (target * eased).toFixed(decimals);
+      el.textContent = formatCount(target * eased, el);
       if (progress < 1) window.requestAnimationFrame(tick);
-      else el.textContent = target.toFixed(decimals);
+      else el.textContent = formatCount(target, el);
     };
     window.requestAnimationFrame(tick);
   };
@@ -143,17 +165,15 @@
     const counterObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        const el = entry.target;
-        el.textContent = (0).toFixed(parseInt(el.dataset.decimals || '0', 10));
-        animateCounter(el);
-        observer.unobserve(el);
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
       });
-    }, { threshold: 0.6 });
+    }, { threshold: 0.55 });
     counters.forEach((el) => counterObserver.observe(el));
   }
 
   /* ------------------------------------------------------------------ *
-   * Cursor glow (subtle, desktop pointers only)
+   * Cursor glow — subtle, fine pointers only
    * ------------------------------------------------------------------ */
   const glow = $('#cursorGlow');
   if (glow && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
@@ -186,174 +206,6 @@
     document.addEventListener('mouseleave', () => {
       active = false;
       glow.classList.remove('on');
-    });
-  }
-
-  /* ------------------------------------------------------------------ *
-   * Case-study data
-   * ------------------------------------------------------------------ */
-  const projects = {
-    lumen: {
-      title: 'Lumen',
-      subtitle: 'Making personal finance feel calm, clear and genuinely useful.',
-      tags: ['Product Design', 'Fintech', '2026'],
-      meta: [['Role', 'Lead Product Designer'], ['Timeline', '12 weeks'], ['Platform', 'iOS · Web'], ['Year', '2026']],
-      challenge: "Lumen's users had access to more financial data than ever, but checking their money felt like homework. Onboarding was long, insights were buried in charts and the brand looked like every other banking app.",
-      approach: "I led product design end to end: user interviews, a simplified four-step onboarding, and a calmer visual language built around one clear 'available to spend' number. Alongside the interface, I created a modular design system the team could extend without losing consistency.",
-      outcome: "The new experience launched on iOS and web in early 2026. Activation rose sharply, support tickets dropped, and the refreshed identity gave Lumen a distinct, trustworthy voice in a crowded market.",
-      results: [['+38%', 'New-user activation'], ['4.8/5', 'App Store rating'], ['−27%', 'Support requests']],
-      tools: ['Figma', 'Design System', 'Prototyping', 'React']
-    },
-    nomad: {
-      title: 'Nomad',
-      subtitle: 'A travel planner that makes planning the trip almost as good as the trip itself.',
-      tags: ['Mobile App', 'Travel', '2025'],
-      meta: [['Role', 'Product Designer'], ['Timeline', '8 weeks'], ['Platform', 'iOS · Android'], ['Year', '2025']],
-      challenge: "Planning a trip usually means juggling ten browser tabs, screenshots and group chats. Nomad's founders wanted one calm place where travellers could turn a vague 'let's go to Japan' into a real, day-by-day plan.",
-      approach: "Working closely with the founding team, I shaped the end-to-end mobile experience — from an inspiration-first onboarding to a collaborative itinerary builder. The interface pairs editorial travel imagery with practical, glanceable daily cards.",
-      outcome: "Nomad launched its beta to a waitlist of more than 2,000 travellers. Testers called it 'the first travel app that doesn't stress me out', and 62% returned within their first week.",
-      results: [['2,000+', 'Beta waitlist sign-ups'], ['62%', 'Week-one return rate'], ['4.7/5', 'Beta tester rating']],
-      tools: ['Figma', 'Prototyping', 'User Testing', 'Design System']
-    },
-    vela: {
-      title: 'Vela',
-      subtitle: 'An editorial storefront for a slow-living homeware label.',
-      tags: ['Web Design', 'E-commerce', '2025'],
-      meta: [['Role', 'Design & Development'], ['Timeline', '6 weeks'], ['Platform', 'Shopify storefront'], ['Year', '2025']],
-      challenge: "Vela's handmade ceramics were beautiful, but their old template store hid them behind cramped grids and generic product pages. The brand needed a home that felt as considered as the objects it sold.",
-      approach: "I designed and built an editorial storefront around generous whitespace, warm natural tones and a custom product gallery. Large serif headlines, soft motion and a mobile-first layout let the products take centre stage while keeping the path to checkout effortless.",
-      outcome: "The new store launched ahead of Vela's spring collection. Shoppers spent longer on product pages, conversion climbed, and the site now loads in under a second and a half on mobile.",
-      results: [['+31%', 'Conversion rate'], ['+24%', 'Average order value'], ['1.4s', 'Mobile load time']],
-      tools: ['Figma', 'Webflow', 'Shopify', 'GSAP']
-    },
-    forma: {
-      title: 'Forma',
-      subtitle: 'A confident identity for a studio that designs quiet, enduring spaces.',
-      tags: ['Brand Identity', 'Architecture', '2024'],
-      meta: [['Role', 'Brand Designer'], ['Timeline', '5 weeks'], ['Deliverables', 'Identity & guidelines'], ['Year', '2024']],
-      challenge: "Forma was winning awards for its architecture, yet its brand told a different story: a generic logo, inconsistent templates and a portfolio that looked like every other studio's. They needed an identity as assured as the spaces they design.",
-      approach: "I built the identity around a bold serif wordmark, a warm architectural palette and a flexible arch motif that works from business cards to building hoardings. A concise set of guidelines and ready-to-use templates made the system easy for the two-person team to run themselves.",
-      outcome: "Forma rolled out the new identity across its website, proposals and site signage in under a month. The studio now shows up consistently at every touchpoint — and the new website has tripled qualified enquiries.",
-      results: [['3×', 'Qualified enquiries'], ['42%', 'Faster proposal turnaround'], ['100%', 'Brand consistency']],
-      tools: ['Figma', 'Illustrator', 'Art Direction', 'Brand Guidelines']
-    }
-  };
-
-  /* ------------------------------------------------------------------ *
-   * Case-study dialog
-   * ------------------------------------------------------------------ */
-  const dialog = $('#caseDialog');
-  const dialogArt = $('#dialogArt');
-  const dialogContent = $('#dialogContent');
-  const dialogClose = $('#dialogClose');
-  const projectOrder = Object.keys(projects);
-  let currentSlug = null;
-  let currentTrigger = null;
-
-  const renderCase = (slug) => {
-    const project = projects[slug];
-    if (!project) return;
-
-    currentSlug = slug;
-
-    const sourceCard = $(`.project-card[data-project="${slug}"]`);
-    const sourceArt = $('.project-art', sourceCard || document);
-    if (dialogArt) {
-      dialogArt.innerHTML = '';
-      if (sourceArt) {
-        const clone = sourceArt.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        dialogArt.appendChild(clone);
-      }
-    }
-
-    const nextSlug = projectOrder[(projectOrder.indexOf(slug) + 1) % projectOrder.length];
-    const nextTitle = projects[nextSlug].title;
-
-    dialogContent.innerHTML = `
-      <div class="case-head">
-        <div>
-          <h2 class="case-title" id="caseTitle" tabindex="-1">${project.title}</h2>
-          <p class="case-subtitle">${project.subtitle}</p>
-        </div>
-        <div class="case-tags">${project.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
-      </div>
-      <div class="case-meta">
-        ${project.meta.map(([label, value]) => `<div><span>${label}</span><strong>${value}</strong></div>`).join('')}
-      </div>
-      <div class="case-grid">
-        <section class="case-block"><h3>The challenge</h3><p>${project.challenge}</p></section>
-        <section class="case-block"><h3>The approach</h3><p>${project.approach}</p></section>
-        <section class="case-block"><h3>The outcome</h3><p>${project.outcome}</p></section>
-      </div>
-      <div class="case-results" aria-label="Project results">
-        ${project.results.map(([value, label]) => `<div class="case-result"><strong>${value}</strong><span>${label}</span></div>`).join('')}
-      </div>
-      <div class="case-tools" aria-label="Tools and deliverables">
-        ${project.tools.map(tool => `<span>${tool}</span>`).join('')}
-      </div>
-      <div class="case-footer">
-        <p>Like the sound of this? Your project could be next.</p>
-        <div class="case-footer-actions">
-          <button type="button" class="btn btn-ghost" id="nextProject" data-next="${nextSlug}">Next project: ${nextTitle} <svg class="icon"><use href="#i-arrow"/></svg></button>
-        </div>
-      </div>
-    `;
-
-    const nextButton = $('#nextProject', dialogContent);
-    if (nextButton) {
-      nextButton.addEventListener('click', () => {
-        renderCase(nextButton.dataset.next);
-        if (dialog) dialog.scrollTop = 0;
-        const title = $('#caseTitle', dialogContent);
-        if (title) title.focus({ preventScroll: true });
-      });
-    }
-  };
-
-  const openCase = (slug, trigger) => {
-    if (!dialog || !projects[slug]) return;
-    currentTrigger = trigger || null;
-    renderCase(slug);
-    if (typeof dialog.showModal === 'function') {
-      if (!dialog.open) dialog.showModal();
-    } else {
-      dialog.setAttribute('open', '');
-    }
-    document.body.classList.add('modal-open');
-    dialog.scrollTop = 0;
-    window.requestAnimationFrame(() => {
-      if (dialogClose) dialogClose.focus({ preventScroll: true });
-    });
-  };
-
-  const closeCase = () => {
-    if (!dialog) return;
-    if (typeof dialog.close === 'function' && dialog.open) dialog.close();
-    else {
-      dialog.removeAttribute('open');
-      document.body.classList.remove('modal-open');
-    }
-  };
-
-  if (dialog) {
-    $$('.project-hit').forEach((button) => {
-      button.addEventListener('click', () => {
-        const card = button.closest('.project-card');
-        if (card) openCase(card.dataset.project, button);
-      });
-    });
-
-    if (dialogClose) dialogClose.addEventListener('click', closeCase);
-
-    // Clicking the dimmed backdrop closes the dialog
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) closeCase();
-    });
-
-    dialog.addEventListener('close', () => {
-      document.body.classList.remove('modal-open');
-      if (currentTrigger) currentTrigger.focus({ preventScroll: true });
     });
   }
 
@@ -393,13 +245,25 @@
   };
 
   if (copyBtn) {
+    const copyLabel = $('span', copyBtn);
+    const copyIcon = $('use', copyBtn);
+    let resetTimer = null;
+
     copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.dataset.email || 'hello@rezasalarai.com';
+      const email = copyBtn.dataset.email || 'r3za.salari@gmail.com';
       const copied = await copyText(email);
+
       if (copied) {
-        copyBtn.textContent = 'Copied ✓';
+        if (copyLabel) copyLabel.textContent = 'Copied';
+        if (copyIcon) copyIcon.setAttribute('href', '#i-check');
+        copyBtn.classList.add('copied');
         showToast('Email address copied to clipboard');
-        window.setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2200);
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          if (copyLabel) copyLabel.textContent = 'Copy';
+          if (copyIcon) copyIcon.setAttribute('href', '#i-copy');
+          copyBtn.classList.remove('copied');
+        }, 2200);
       } else {
         showToast(`Email: ${email}`);
       }
@@ -418,6 +282,7 @@
     const formErrorEl = $('#formError');
     const formStatusEl = $('#formStatus');
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const requiredInputs = [nameInput, emailInput, messageInput];
 
     const checks = {
       name: () => nameInput.value.trim().length >= 2,
@@ -433,13 +298,15 @@
       return valid;
     };
 
-    [nameInput, emailInput, messageInput].forEach((input) => {
+    const clearErrors = () => {
+      formErrorEl.classList.remove('show');
+      formErrorEl.textContent = '';
+    };
+
+    requiredInputs.forEach((input) => {
       input.addEventListener('input', () => {
         if (input.closest('.field')?.classList.contains('invalid')) validateField(input);
-        if (formErrorEl.classList.contains('show')) {
-          formErrorEl.classList.remove('show');
-          formErrorEl.textContent = '';
-        }
+        if (formErrorEl.classList.contains('show')) clearErrors();
       });
       input.addEventListener('blur', () => {
         if (input.value.trim() !== '') validateField(input);
@@ -448,11 +315,12 @@
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
-      formErrorEl.classList.remove('show');
+      clearErrors();
       formStatusEl.classList.remove('show');
+      formStatusEl.textContent = '';
 
-      const results = [nameInput, emailInput, messageInput].map((input) => validateField(input));
-      const firstInvalid = [nameInput, emailInput, messageInput].find((input) => !checks[input.name]());
+      const results = requiredInputs.map(validateField);
+      const firstInvalid = requiredInputs.find((input) => !checks[input.name]());
 
       if (results.includes(false) || firstInvalid) {
         formErrorEl.textContent = 'Please check the highlighted fields and try again.';
@@ -466,7 +334,7 @@
       const topic = topicInput.value;
       const message = messageInput.value.trim();
 
-      const subject = `Project inquiry — ${topic} (${name})`;
+      const subject = `${topic} — ${name}`;
       const body = [
         'Hi Reza,',
         '',
@@ -478,9 +346,9 @@
         `Topic: ${topic}`
       ].join('\n');
 
-      const mailto = `mailto:hello@rezasalarai.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const mailto = `mailto:r3za.salari@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-      formStatusEl.textContent = 'Opening your email app with your message… If nothing happens, email hello@rezasalarai.com directly.';
+      formStatusEl.textContent = 'Opening your email app with your message… If nothing happens, email r3za.salari@gmail.com directly.';
       formStatusEl.classList.add('show');
       window.location.href = mailto;
     });
