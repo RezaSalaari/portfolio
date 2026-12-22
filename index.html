@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reza Salarai — Product Designer &amp; Developer</title>
+  <meta name="description" content="Portfolio of Reza Salarai — a product designer and developer crafting clean, human-centred digital experiences, brands and websites.">
+  <meta name="theme-color" content="#06080d">
+  <meta property="og:title" content="Reza Salarai — Product Designer &amp; Developer">
+  <meta property="og:description" content="Digital products with a human touch. Explore selected work, services and get in touch.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <span id="top" class="page-top" aria-hidden="true"></span>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- SVG icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20c0-4 1.5-7 4-9.5S13.5 6 16 4l4 4c-2 2.5-4 5.5-6.5 8S9 20 4 20Zm2-2 6-6m2.5-6.5 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2.5-11-3 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.7 3.3 7.4 8 8-4.7.6-7.4 3.3-8 8-.6-4.7-3.3-7.4-8-8 4.7-.6 7.4-3.3 8-8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <!-- Ambient background -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="nav glass" aria-label="Primary">
+        <a href="#top" class="brand" aria-label="Reza Salarai — back to top">RS<span class="brand-dot">.</span></a>
+
+        <div class="nav-links">
+          <a href="#work" class="nav-link">Work</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+          <span class="status-pill"><span class="status-dot"></span>Available for projects</span>
+          <a href="#contact" class="btn btn-primary btn-sm nav-cta">Let's talk <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-menu glass" id="mobileMenu">
+        <a href="#work" class="mobile-link">Work <span>01</span></a>
+        <a href="#about" class="mobile-link">About <span>02</span></a>
+        <a href="#services" class="mobile-link">Services <span>03</span></a>
+        <a href="#contact" class="mobile-link">Contact <span>04</span></a>
+        <div class="mobile-menu-foot">
+          <span class="status-pill"><span class="status-dot"></span>Available for projects</span>
+          <a href="#contact" class="btn btn-primary">Start a project <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero container" id="home" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="eyebrow-mark">✦</span> Reza Salarai — Product Designer &amp; Developer</p>
+        <h1 class="hero-title reveal" id="heroTitle" style="--reveal-delay:.06s">
+          <span class="line">Digital products</span>
+          <span class="line">with a <em>human</em></span>
+          <span class="line">touch.</span>
+        </h1>
+        <p class="hero-lede reveal" style="--reveal-delay:.14s">
+          I'm Reza — I blend thoughtful design with clean, performant code to turn complex ideas into digital experiences that feel effortless.
+        </p>
+        <div class="hero-actions reveal" style="--reveal-delay:.22s">
+          <a href="#work" class="btn btn-primary btn-lg">Explore my work <svg class="icon"><use href="#i-down"/></svg></a>
+          <a href="#contact" class="btn btn-ghost btn-lg">Start a project <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="hero-trust reveal" style="--reveal-delay:.3s">
+          <div class="avatar-stack" aria-hidden="true">
+            <span class="avatar av-1">SM</span>
+            <span class="avatar av-2">DK</span>
+            <span class="avatar av-3">AL</span>
+          </div>
+          <div class="trust-copy">
+            <span class="stars" aria-label="Rated 5 out of 5">★★★★★</span>
+            <span>Trusted by 18+ founders &amp; product teams</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" style="--reveal-delay:.18s">
+        <div class="hero-aura" aria-hidden="true"></div>
+        <div class="orbit orbit-1" aria-hidden="true"></div>
+        <div class="orbit orbit-2" aria-hidden="true"></div>
+
+        <div class="profile-card glass-strong">
+          <div class="profile-art">
+            <div class="art-grid" aria-hidden="true"></div>
+            <div class="art-orb" aria-hidden="true"></div>
+            <div class="art-top"><span>Portfolio — 2026</span><span class="art-star">✦</span></div>
+            <div class="art-monogram" aria-hidden="true">RS</div>
+            <div class="art-side-text" aria-hidden="true">Design × Development</div>
+          </div>
+
+          <div class="rotating-badge" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+              <defs><path id="badgeCircle" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0"/></defs>
+              <text><textPath href="#badgeCircle" startOffset="0%">PRODUCT DESIGN • DEVELOPMENT • </textPath></text>
+            </svg>
+            <span>✦</span>
+          </div>
+
+          <div class="profile-meta">
+            <div>
+              <strong>Reza Salarai</strong>
+              <span>Designing &amp; building from idea to launch</span>
+            </div>
+            <span class="profile-badge" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+          </div>
+        </div>
+
+        <div class="float-card float-exp glass">
+          <span class="float-icon" aria-hidden="true">✦</span>
+          <div><strong>6+ years</strong><span>in product design</span></div>
+        </div>
+
+        <div class="float-card float-available glass">
+          <span class="pulse-dot"></span>
+          <div><strong>Open for projects</strong><span>Now booking for 2027</span></div>
+        </div>
+
+        <div class="float-chip glass" aria-hidden="true">Design <span>×</span> Code</div>
+      </div>
+
+      <div class="hero-scroll" aria-hidden="true">
+        <span class="hero-scroll-line"></span> Scroll to explore
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <section class="marquee-section" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Product Design</span><i>✦</i><span class="mq-sans">Web Development</span><i>✦</i><span>Brand Identity</span><i>✦</i><span class="mq-sans">Design Systems</span><i>✦</i><span>Prototyping</span><i>✦</i><span class="mq-sans">Creative Direction</span><i>✦</i>
+      </div>
+      <div class="marquee-track">
+        <span>Product Design</span><i>✦</i><span class="mq-sans">Web Development</span><i>✦</i><span>Brand Identity</span><i>✦</i><span class="mq-sans">Design Systems</span><i>✦</i><span>Prototyping</span><i>✦</i><span class="mq-sans">Creative Direction</span><i>✦</i>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="section container" id="work" aria-labelledby="workTitle">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">01 — Selected work</span>
+          <h2 class="section-title" id="workTitle">Work that moves <em>things</em> forward.</h2>
+        </div>
+        <p class="section-note">A handful of recent projects across product, mobile, web and brand — each one built to make life a little easier and a lot more delightful.</p>
+      </div>
+
+      <div class="work-grid">
+        <!-- Lumen -->
+        <article class="project-card glass span-7 reveal" data-project="lumen">
+          <button class="project-hit" type="button" aria-label="Open case study: Lumen"></button>
+          <div class="project-art art-lumen" aria-hidden="true">
+            <div class="mock-window">
+              <div class="mock-topbar"><i></i><i></i><i></i><span class="mock-url"></span></div>
+              <div class="mock-body">
+                <div class="mock-side"><span class="mock-logo"></span><i class="active"></i><i></i><i></i><i></i></div>
+                <div class="mock-main">
+                  <span class="mock-greeting">Good morning, Alex</span>
+                  <div class="mock-balance-row">
+                    <span class="mock-balance">$24,860<span>.00</span></span>
+                    <span class="mock-pill-up">↑ 12.4%</span>
+                  </div>
+                  <div class="mock-chart">
+                    <svg viewBox="0 0 300 90" preserveAspectRatio="none">
+                      <path d="M0,72 C25,66 35,50 55,54 C78,58 88,36 112,40 C136,44 146,26 168,30 C190,34 204,16 226,24 C248,32 270,10 300,14 L300,90 L0,90 Z" fill="#5de4d1" fill-opacity=".14"/>
+                      <path d="M0,72 C25,66 35,50 55,54 C78,58 88,36 112,40 C136,44 146,26 168,30 C190,34 204,16 226,24 C248,32 270,10 300,14" fill="none" stroke="#5de4d1" stroke-width="2.2" stroke-linecap="round"/>
+                      <circle cx="299" cy="14" r="4" fill="#d4ff5f" stroke="#0b111a" stroke-width="2"/>
+                    </svg>
+                  </div>
+                  <div class="mock-stats">
+                    <div class="mock-stat"><span>Spending</span><strong>$2,140</strong></div>
+                    <div class="mock-stat"><span>Saved</span><strong>$860</strong></div>
+                    <div class="mock-stat"><span>Goals</span><strong>3 active</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mock-cc">
+              <div class="mock-cc-top"><span>LUMEN</span><span class="mock-cc-chip"></span></div>
+              <span class="mock-cc-num">•••• 4821</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags"><span>Product Design</span><span>Fintech</span><span>2026</span></div>
+            <div class="project-title-row"><h3>Lumen</h3><span class="project-arrow"><svg><use href="#i-arrow"/></svg></span></div>
+            <p>Making personal finance feel calm, clear and genuinely useful — for people who'd rather not think about money.</p>
+          </div>
+        </article>
+
+        <!-- Nomad -->
+        <article class="project-card glass span-5 reveal" data-project="nomad" style="--reveal-delay:.1s">
+          <button class="project-hit" type="button" aria-label="Open case study: Nomad"></button>
+          <div class="project-art art-nomad" aria-hidden="true">
+            <span class="nomad-tag"><span>✦</span> Next stop · Kyoto</span>
+            <span class="nomad-tag nomad-tag-2">12–17 May · 5 days</span>
+            <div class="nomad-phones">
+              <div class="phone phone-back">
+                <div class="nomad-back-screen">
+                  <span class="nomad-back-logo">NOMAD</span>
+                  <h4>Go further,<br>feel more.</h4>
+                  <span class="nomad-globe"></span>
+                  <div class="nomad-pass">
+                    <div><small>Boarding pass</small><strong>KIX → ITM</strong></div>
+                    <span class="nomad-pass-code"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="phone phone-front">
+                <div class="nomad-hero">
+                  <span class="nomad-sun"></span>
+                  <span class="nomad-mtn m1"></span>
+                  <span class="nomad-mtn m2"></span>
+                  <div class="nomad-hero-text"><small>Next adventure</small><strong>Kyoto, Japan</strong></div>
+                </div>
+                <div class="nomad-body">
+                  <div class="nomad-row"><span class="nomad-dot lime"></span><div><small>Day 1 · Arrival</small><strong>Fushimi Inari</strong></div></div>
+                  <div class="nomad-row"><span class="nomad-dot coral"></span><div><small>Day 2 · Explore</small><strong>Arashiyama</strong></div></div>
+                  <div class="nomad-row"><span class="nomad-dot violet"></span><div><small>Day 3 · Slow down</small><strong>Tea in Gion</strong></div></div>
+                </div>
+                <div class="phone-nav"><i></i><i class="active"></i><i></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags"><span>Mobile App</span><span>Travel</span><span>2025</span></div>
+            <div class="project-title-row"><h3>Nomad</h3><span class="project-arrow"><svg><use href="#i-arrow"/></svg></span></div>
+            <p>A travel planner that turns overwhelming trip ideas into one beautiful, doable itinerary.</p>
+          </div>
+        </article>
+
+        <!-- Vela -->
+        <article class="project-card glass span-5 reveal" data-project="vela">
+          <button class="project-hit" type="button" aria-label="Open case study: Vela"></button>
+          <div class="project-art art-vela" aria-hidden="true">
+            <div class="vela-window">
+              <div class="vela-nav">
+                <span class="vela-logo">VELA</span>
+                <div class="vela-links"><span>Shop</span><span>Journal</span><span>Story</span><span>Cart (2)</span></div>
+              </div>
+              <div class="vela-hero">
+                <div class="vela-copy">
+                  <span class="vela-eyebrow">Spring collection</span>
+                  <h4>Objects for<br><em>slower</em> living.</h4>
+                  <p>Honest materials, made by hand in small batches.</p>
+                  <span class="vela-btn">Explore the edit →</span>
+                </div>
+                <div class="vela-stage">
+                  <span class="vela-arch"></span>
+                  <span class="vela-vase"></span>
+                </div>
+              </div>
+              <div class="vela-footer">
+                <span>The Terra Vase — €128</span>
+                <span class="vela-dots"><i></i><i></i><i></i></span>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags"><span>Web Design</span><span>E-commerce</span><span>2025</span></div>
+            <div class="project-title-row"><h3>Vela</h3><span class="project-arrow"><svg><use href="#i-arrow"/></svg></span></div>
+            <p>An editorial storefront for a slow-living homeware label, designed to make browsing feel like a Sunday morning.</p>
+          </div>
+        </article>
+
+        <!-- Forma -->
+        <article class="project-card glass span-7 reveal" data-project="forma" style="--reveal-delay:.1s">
+          <button class="project-hit" type="button" aria-label="Open case study: Forma"></button>
+          <div class="project-art art-forma" aria-hidden="true">
+            <div class="forma-poster">
+              <div class="forma-copy">
+                <span class="forma-label">Forma® — Architecture Studio</span>
+                <div class="forma-word">FOR<br>MA<span>.</span></div>
+                <div>
+                  <p class="forma-sub">Architecture of quiet spaces.</p>
+                  <div class="forma-swatches"><i></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <div class="forma-arches">
+                <span class="forma-sun"></span>
+                <span class="forma-arch a1"></span>
+                <span class="forma-arch a2"></span>
+                <span class="forma-arch a3"></span>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags"><span>Brand Identity</span><span>Architecture</span><span>2024</span></div>
+            <div class="project-title-row"><h3>Forma</h3><span class="project-arrow"><svg><use href="#i-arrow"/></svg></span></div>
+            <p>A confident visual identity for an architecture studio that believes the best spaces are the ones you feel, not just see.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section container" id="about" aria-labelledby="aboutTitle">
+      <div class="about-grid">
+        <div class="about-main glass reveal">
+          <span class="kicker">02 — About me</span>
+          <h2 class="section-title" id="aboutTitle">A designer's eye. A developer's <em>craft.</em></h2>
+          <p class="about-lead">I'm Reza Salarai — a product designer and developer who believes the best digital products come from asking better questions, sweating the details and shipping things that actually work.</p>
+          <p>For the past six years I've partnered with startups, studios and independent founders to shape ideas from first sketch to launch. One day I'm mapping user journeys on a whiteboard; the next I'm refining type scales or writing the CSS that makes an interface feel just right.</p>
+          <p>No bloated hand-offs, no jargon. Just clear thinking, honest communication and work that looks considered from every angle — on every screen.</p>
+          <div class="about-signature">
+            <strong>Reza Salarai</strong>
+            <span>— somewhere between design &amp; code</span>
+          </div>
+        </div>
+
+        <div class="about-side">
+          <div class="stats-grid">
+            <div class="stat-card glass reveal">
+              <div class="stat-number"><span class="stat-value" data-count="6">6</span><span>+</span></div>
+              <p>Years of hands-on experience</p>
+            </div>
+            <div class="stat-card glass reveal" style="--reveal-delay:.08s">
+              <div class="stat-number"><span class="stat-value" data-count="48">48</span><span>+</span></div>
+              <p>Projects designed &amp; shipped</p>
+            </div>
+            <div class="stat-card glass reveal" style="--reveal-delay:.12s">
+              <div class="stat-number"><span class="stat-value" data-count="18">18</span><span>+</span></div>
+              <p>Happy clients &amp; collaborators</p>
+            </div>
+            <div class="stat-card glass reveal" style="--reveal-delay:.16s">
+              <div class="stat-number"><span class="stat-value" data-count="4.9" data-decimals="1">4.9</span><span>/5</span></div>
+              <p>Average client rating</p>
+            </div>
+          </div>
+
+          <div class="toolkit glass reveal">
+            <h3>Daily toolkit</h3>
+            <div class="tool-pills">
+              <span>Figma</span><span>Framer</span><span>React</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Webflow</span><span>Notion</span>
+            </div>
+          </div>
+
+          <div class="beyond glass reveal">
+            <span class="beyond-icon" aria-hidden="true">☕</span>
+            <div>
+              <strong>Fueled by</strong>
+              <p>Strong coffee, good typography and long walks without a phone.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="process-panel glass reveal">
+        <div class="process-intro">
+          <span class="kicker">How I work</span>
+          <h3>Simple process.<br><em>Serious</em> craft.</h3>
+          <p>Transparent from day one, with no black boxes — you'll always know where we are and what comes next.</p>
+        </div>
+        <ol class="process-steps">
+          <li class="process-step"><span class="process-num">01</span><h4>Discover</h4><p>We get clear on the goal, the audience and what success actually looks like.</p></li>
+          <li class="process-step"><span class="process-num">02</span><h4>Define</h4><p>I turn insights into a sharp brief, a clear scope and a plan we both believe in.</p></li>
+          <li class="process-step"><span class="process-num">03</span><h4>Design</h4><p>Ideas become flows, interfaces and prototypes — tested and refined in the open.</p></li>
+          <li class="process-step"><span class="process-num">04</span><h4>Deliver</h4><p>Pixel-perfect build, QA and a smooth hand-off with everything documented.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section container" id="services" aria-labelledby="servicesTitle">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">03 — What I do</span>
+          <h2 class="section-title" id="servicesTitle">Big-picture thinking. <em>Pixel-level</em> care.</h2>
+        </div>
+        <p class="section-note">Whether you need one specialist or a whole product team in one person, I plug in where it helps most — from first idea to final launch.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card glass reveal">
+          <div class="service-top"><span class="service-icon"><svg><use href="#i-pen"/></svg></span><span class="service-num">01</span></div>
+          <h3>Product Design</h3>
+          <p>From fuzzy idea to polished, user-tested interface — I design products people understand in seconds and enjoy using for years.</p>
+          <ul class="service-list">
+            <li>UX research &amp; strategy</li><li>User flows &amp; wireframes</li><li>UI design &amp; prototyping</li><li>Usability testing</li>
+          </ul>
+        </article>
+
+        <article class="service-card glass reveal" style="--reveal-delay:.08s">
+          <div class="service-top"><span class="service-icon"><svg><use href="#i-code"/></svg></span><span class="service-num">02</span></div>
+          <h3>Web Development</h3>
+          <p>Fast, responsive, accessible websites and web apps — built with clean code, thoughtful motion and an obsessive eye for detail.</p>
+          <ul class="service-list">
+            <li>Landing pages &amp; portfolios</li><li>React &amp; Next.js builds</li><li>Webflow &amp; Framer sites</li><li>Performance &amp; SEO</li>
+          </ul>
+        </article>
+
+        <article class="service-card glass reveal" style="--reveal-delay:.12s">
+          <div class="service-top"><span class="service-icon"><svg><use href="#i-spark"/></svg></span><span class="service-num">03</span></div>
+          <h3>Brand Identity</h3>
+          <p>A visual voice that feels unmistakably yours — coherent across every touchpoint and flexible enough to grow with you.</p>
+          <ul class="service-list">
+            <li>Logo &amp; visual identity</li><li>Typography &amp; colour systems</li><li>Brand guidelines</li><li>Art direction</li>
+          </ul>
+        </article>
+
+        <article class="service-card glass reveal" style="--reveal-delay:.16s">
+          <div class="service-top"><span class="service-icon"><svg><use href="#i-layers"/></svg></span><span class="service-num">04</span></div>
+          <h3>Design Systems</h3>
+          <p>Scalable component libraries and living guidelines that keep your product consistent and your team moving faster.</p>
+          <ul class="service-list">
+            <li>Design tokens &amp; foundations</li><li>Component libraries</li><li>Documentation</li><li>Team enablement</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section class="section container testimonial-section" aria-labelledby="kindTitle">
+      <div class="testimonial-panel glass reveal">
+        <div class="testimonial-main">
+          <span class="kicker" id="kindTitle">04 — Kind words</span>
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <blockquote>
+            Reza has a rare mix of taste and technical depth. He took our messy brief, asked all the right questions and delivered a product our customers genuinely love using. Working with him felt like adding a senior design team overnight.
+          </blockquote>
+          <div class="testimonial-author">
+            <span class="author-avatar" aria-hidden="true">SM</span>
+            <div><strong>Sara Meyer</strong><span>Founder, Lumen</span></div>
+          </div>
+        </div>
+        <aside class="testimonial-side" aria-label="Client rating">
+          <div class="rating-big">4.9<span>/5</span></div>
+          <div class="stars" aria-label="Rated 4.9 out of 5">★★★★★</div>
+          <p>Average rating across 18+ collaborations with founders and teams worldwide.</p>
+          <div class="testimonial-tags"><span>Clear communication</span><span>On time, every time</span><span>Goes the extra mile</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section container" id="contact" aria-labelledby="contactTitle">
+      <div class="contact-panel glass reveal">
+        <div class="contact-glow" aria-hidden="true"></div>
+        <div class="contact-copy">
+          <span class="kicker">05 — Let's talk</span>
+          <h2 class="section-title" id="contactTitle">Have an idea? Let's make it <em>real.</em></h2>
+          <p>I'm currently open for select freelance projects and collaborations for 2027. Tell me what you're building, what's getting in the way, and where you'd like to go — I'll come back to you within one working day.</p>
+
+          <div class="contact-email-row">
+            <a class="contact-email" href="mailto:hello@rezasalarai.com">
+              <span class="contact-email-icon"><svg><use href="#i-mail"/></svg></span>
+              <span>hello@rezasalarai.com</span>
+            </a>
+            <button class="copy-btn" id="copyEmail" type="button" data-email="hello@rezasalarai.com">Copy</button>
+          </div>
+
+          <div class="contact-meta">
+            <span class="contact-avail"><span class="pulse-dot"></span> Available for new projects</span>
+            <span class="contact-meta-dot">·</span>
+            <span>Remote — working worldwide</span>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Cooper" required minlength="2">
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="topic">What can I help with?</label>
+            <div class="select-wrap">
+              <select id="topic" name="topic">
+                <option>Product design</option>
+                <option>Web development</option>
+                <option>Brand identity</option>
+                <option>Design system</option>
+                <option>Something else</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">Tell me about your project</label>
+            <textarea id="message" name="message" rows="4" placeholder="A few lines about your idea, timeline and budget…" required minlength="10"></textarea>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" aria-live="assertive"></p>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Send message <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <p class="form-note">This form opens your email app with everything pre-filled — nothing is stored or sent from this page.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer container">
+    <div class="footer-card glass">
+      <a href="#top" class="brand" aria-label="Reza Salarai — back to top">RS<span class="brand-dot">.</span></a>
+      <p>© <span id="year">2026</span> Reza Salarai. Crafted with care &amp; a little caffeine.</p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/rezasalarai" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/rezasalarai" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://dribbble.com/rezasalarai" target="_blank" rel="noopener noreferrer">Dribbble <span aria-hidden="true">↗</span></a>
+        <a href="https://www.instagram.com/rezasalarai" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+      </div>
+      <a href="#top" class="back-top" aria-label="Back to top"><svg><use href="#i-down"/></svg></a>
+    </div>
+  </footer>
+
+  <!-- Case study dialog -->
+  <dialog class="case-dialog" id="caseDialog" aria-labelledby="caseTitle">
+    <div class="dialog-inner">
+      <div class="dialog-topbar">
+        <span class="dialog-label"><span class="status-dot"></span> Case study</span>
+        <button class="dialog-close" id="dialogClose" type="button" aria-label="Close case study"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="dialog-art-wrap" id="dialogArt"></div>
+      <div class="dialog-content" id="dialogContent"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
