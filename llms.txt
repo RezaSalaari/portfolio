@@ -1,0 +1,16 @@
+# Reza Salari — Senior Backend Developer
+
+> Portfolio of Reza Salari, a senior backend developer based in Mashhad, Iran. He builds financial platforms, distributed systems and startup products with Node.js, NestJS, PostgreSQL and Redis.
+
+## Main
+
+- [Portfolio home](https://reza-salari.vercel.app/): Positioning, impact numbers and quick facts.
+- [Experience](https://reza-salari.vercel.app/#experience): Work history at ZeroX, Part Software Group, Menno and diagon_app.
+- [Selected projects](https://reza-salari.vercel.app/#projects): Scam Finder (AI-powered website risk analysis) and Virus (NFT trading platform; architecture completed, implementation not finished).
+- [Technical toolkit](https://reza-salari.vercel.app/#stack): Languages, frameworks, data stores, messaging, architecture, DevOps, observability and blockchain.
+- [Quick answers](https://reza-salari.vercel.app/#faq): Direct answers about role, stack, systems, availability and contact.
+- [Contact](https://reza-salari.vercel.app/#contact): Email, phone, GitHub and LinkedIn.
+
+## Documents
+
+- [Résumé (PDF)](https://reza-salari.vercel.app/assets/Reza-Salari-Resume.pdf): One-page résumé with full work history and education.

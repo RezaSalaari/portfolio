@@ -1,0 +1,46 @@
+# robots.txt for https://reza-salari.vercel.app/
+#
+# Search and citation crawlers are allowed so the portfolio can be indexed
+# and cited. User-initiated fetches are allowed. Training crawlers are also
+# allowed by default (the pre-existing behavior, since there was no robots.txt).
+# To opt out of model training while keeping search visibility, change the
+# three training groups below to "Disallow: /": Google-Extended, GPTBot, ClaudeBot.
+
+# All crawlers not listed below
+User-agent: *
+Allow: /
+
+# Search and citation indexing
+User-agent: Googlebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# User-initiated fetches (a person asks an assistant to open the page)
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Model training (allowed for now; change to "Disallow: /" to opt out)
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://reza-salari.vercel.app/sitemap.xml

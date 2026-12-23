@@ -47,6 +47,35 @@ python -m http.server 8080
 - No external JavaScript libraries; fonts load from Google Fonts with system fallbacks.
 - The only image is the local portrait, preloaded for fast first paint.
 
+## Canonical URL and deployment
+
+- Canonical origin: `https://reza-salari.vercel.app/`.
+- If the domain changes, update `index.html` (canonical, Open Graph, JSON-LD), `robots.txt`, `sitemap.xml`, `llms.txt` and `vercel.json`.
+- The repository homepage points to Vercel. If Vercel is the host, `vercel.json` adds the security headers and redirects `/index.html` to `/`; GitHub Pages cannot set custom response headers.
+- The live URL must return `200` before the sitemap is submitted to search engines.
+
+## SEO, GEO and AEO
+
+- `robots.txt` — explicit groups for search agents (Googlebot, OAI-SearchBot, Claude-SearchBot, PerplexityBot), user-initiated fetches (ChatGPT-User, Claude-User, Perplexity-User) and training agents (Google-Extended, GPTBot, ClaudeBot). All are allowed by default; change the training groups to `Disallow: /` to opt out of training.
+- `sitemap.xml` — one canonical URL; fragment links are not separate pages.
+- `llms.txt` — a curated index for LLM agents. The format is a proposal, not a web standard; adoption varies.
+- JSON-LD in `index.html` — `Person`, `WebSite`, `ProfilePage` and `FAQPage` linked by stable `@id` values.
+- The FAQ is visible page content. Google's FAQ rich results are limited to authoritative government and health sites, so the markup is for entity understanding and AI answers, not a guaranteed rich result.
+
+## Local checks
+
+```bash
+node scripts/seo-audit.mjs
+node scripts/check-headers.mjs
+```
+
+## Security automation
+
+- `.github/workflows/security.yml` — CodeQL for JavaScript/TypeScript, dependency review on pull requests, and a passive security-header check on a schedule.
+- `.github/workflows/seo.yml` — static SEO/AEO regression audit on pushes and pull requests.
+- `.github/dependabot.yml` — weekly GitHub Actions updates.
+- Repository settings still need to be enabled manually: secret scanning, push protection, Dependabot alerts, CodeQL default setup disabled (the advanced workflow is used instead), and branch protection for `main`.
+
 ## Contact
 
 - Email: [r3za.salari@gmail.com](mailto:r3za.salari@gmail.com)
